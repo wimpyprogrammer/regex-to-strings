@@ -15,7 +15,7 @@
     "sass": "^1.105.0",
     "sass-loader": "^17.0.1",
     "style-loader": "^4.0.0",
-    "ts-loader": "^9.1.2",
+    "ts-loader": "^10.0.0",
     "webpack": "^5.26.0",
     "webpack-nano": "^1.1.1",
     "worker-loader": "^3.0.8"
