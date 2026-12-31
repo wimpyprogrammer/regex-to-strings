@@ -3,6 +3,7 @@ import Expander from '../Expander';
 import Expansion from '../Expansion';
 import sortRandom from '../sorts/fisher-yates-random';
 import * as Guards from '../types/regexp-tree-guards';
+import { getCaseVariants } from '../helpers/case-variants';
 
 const alphaOffsetCharCode = 'a'.charCodeAt(0) - 1;
 
@@ -14,10 +15,7 @@ function assertNever(x: never): never {
 function expandCharByCodePoint(codePoint: number, flags: string) {
 	const char = String.fromCodePoint(codePoint);
 
-	const expanded =
-		flags.includes('i') && char.toUpperCase() !== char.toLowerCase()
-			? [char.toLowerCase(), char.toUpperCase()]
-			: [char];
+	const expanded = flags.includes('i') ? getCaseVariants(char) : [char];
 	const sortChars = () => sortRandom(expanded);
 
 	return new Expansion(sortChars, expanded.length);
